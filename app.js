@@ -7,7 +7,7 @@ import router from "./src/routes/index.js";
 const app = express();
 
 const allowedOrigins = [
-  "https://gr-automoveis.vercel.app/",
+  "https://gr-automoveis.vercel.app",
   "http://localhost:5173",
   "http://localhost:3000",
 ];
