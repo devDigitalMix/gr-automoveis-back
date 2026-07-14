@@ -1,0 +1,106 @@
+import Product from "../models/Product.js";
+
+async function getAllProductsRepository(n) {
+  return Product.find().sort({ _id: -1 }).limit(n);
+}
+
+async function createProductRepository(data) {
+  return Product.create(data);
+}
+
+async function updateProductRepository(id, data) {
+  return Product.findByIdAndUpdate(id, { $set: data }, { new: true });
+}
+
+async function deleteProductRepository(id) {
+  return Product.findByIdAndDelete(id);
+}
+
+async function findByIdProductRepository(id) {
+  return Product.findById(id);
+}
+
+async function searchProductRepository(name, order, category, brand, page = 1, limit = 16) {
+  const sortMap = {
+    desc: { _id: -1 },
+    asc: { _id: 1 },
+    name_asc: { name: 1 },
+    name_desc: { name: -1 },
+    price_asc: { value: 1 },
+    price_desc: { value: -1 },
+  };
+
+  const filter = name
+    ? { name: { $regex: diacriticSensitiveRegex(name), $options: "i" } }
+    : {};
+
+  if (category && category.length > 0) {
+    filter.category = { $in: category };
+  }
+
+  if (brand) {
+    filter.brand = { $regex: diacriticSensitiveRegex(brand), $options: "i" };
+  }
+
+  const skip = (page - 1) * limit;
+
+  const [products, total] = await Promise.all([
+    Product.find(filter).sort(sortMap[order] || { _id: -1 }).skip(skip).limit(limit).lean(),
+    Product.countDocuments(filter),
+  ]);
+
+  return { products, total };
+}
+
+async function updateBrandInProductsRepository(oldName, newName) {
+  return Product.updateMany(
+    { brand: oldName },
+    { $set: { brand: newName } },
+  );
+}
+
+async function updateVariationNameInProductsRepository(oldName, newName) {
+  return Product.updateMany(
+    { "variations.name": oldName },
+    { $set: { "variations.$[el].name": newName } },
+    { arrayFilters: [{ "el.name": oldName }] },
+  );
+}
+
+async function removeVariationFromProductsRepository(name) {
+  return Product.updateMany(
+    { "variations.name": name },
+    { $pull: { variations: { name } } },
+  );
+}
+
+async function getBrandsRepository() {
+  return Product.distinct("brand", { brand: { $ne: null, $ne: "" } });
+}
+
+function diacriticSensitiveRegex(string = "") {
+  return string
+    .replace(/a/g, "[a,á,à,ä,â,ã]")
+    .replace(/A/g, "[A,a,á,à,ä,â,ã]")
+    .replace(/e/g, "[e,é,ë,è,ê]")
+    .replace(/E/g, "[E,e,é,ë,è,ê]")
+    .replace(/i/g, "[i,í,ï,ì]")
+    .replace(/I/g, "[I,i,í,ï,ì]")
+    .replace(/o/g, "[o,ó,ö,ò,ô,õ]")
+    .replace(/O/g, "[O,o,ó,ö,ò,ô,õ]")
+    .replace(/u/g, "[u,ü,ú,ù]")
+    .replace(/U/g, "[U,u,ü,ú,ù]");
+}
+
+export default {
+  getAllProductsRepository,
+  createProductRepository,
+  updateProductRepository,
+  deleteProductRepository,
+  findByIdProductRepository,
+  searchProductRepository,
+  getBrandsRepository,
+  updateBrandInProductsRepository,
+  updateVariationNameInProductsRepository,
+  removeVariationFromProductsRepository,
+};

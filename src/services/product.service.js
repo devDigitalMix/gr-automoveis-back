@@ -1,0 +1,75 @@
+import mongoose from "mongoose";
+import productRepositories from "../repositories/product.repositories.js";
+// import categoryRepositories from "../repositories/category.repositories.js";
+import categoryService from "./category.service.js";
+
+async function getAllProductsService(n) {
+  const products = await productRepositories.getAllProductsRepository(n);
+  return products;
+}
+
+async function createProductService(data) {
+  if (!data.name || data.value == null)
+    throw new Error("Preencha todos os campos necessários");
+
+  // garante número
+  const numericValue =
+    typeof data.value === "string"
+      ? Number(
+          data.value
+            .replace(/\./g, "") // remove milhar
+            .replace(",", "."), // troca vírgula por ponto
+        )
+      : Number(data.value);
+
+  if (Number.isNaN(numericValue)) throw new Error("Valor inválido");
+
+  data.value = numericValue;
+  const newProduct = await productRepositories.createProductRepository(data);
+  if (newProduct) return newProduct;
+}
+
+async function getProductByIdService(id) {
+  const product = await productRepositories.findByIdProductRepository(id);
+  if (!product) throw new Error("Produto não encontrado");
+
+  return product;
+}
+
+async function updateProductService(id, data) {
+  if (!data.name) throw new Error("Envie pelo menos um campo");
+  const product = await productRepositories.findByIdProductRepository(id);
+  if (!product) throw new Error("Produto não encontrado");
+  const productATT = await productRepositories.updateProductRepository(
+    id,
+    data,
+  );
+  return productATT;
+}
+
+async function deleteProductService(id) {
+  const product = await productRepositories.findByIdProductRepository(id);
+  if (!product) throw new Error("Produto não encontrado");
+  await productRepositories.deleteProductRepository(id);
+  return;
+}
+
+async function searchProductService(name, order, category, brand, page = 1, limit = 16) {
+  if (!name && !order) throw new Error("Submit the product's name or order");
+  return productRepositories.searchProductRepository(name, order, category, brand, page, limit);
+}
+
+async function getBrandsService() {
+  const brands = await productRepositories.getBrandsRepository();
+  return brands.filter(Boolean).sort();
+}
+
+export default {
+  getAllProductsService,
+  createProductService,
+  updateProductService,
+  deleteProductService,
+  getProductByIdService,
+  searchProductService,
+  getBrandsService,
+};
