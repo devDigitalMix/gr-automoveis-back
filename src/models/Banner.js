@@ -7,7 +7,8 @@ const BannerSchema = new mongoose.Schema({
   },
   brand: {
     type: String,
-    required: true,
+    required: false,
+    default: "",
   },
   image: {
     type: String,

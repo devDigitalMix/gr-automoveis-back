@@ -104,18 +104,23 @@ async function createBannerController(req, res) {
     }
     const { productId } = body;
 
-    if (!productId) {
-      return res.status(400).send("Produto é obrigatório");
-    }
-
-    const product = await productService.getProductByIdService(productId);
-    if (!product?.mainImage) {
-      return res.status(400).send("Produto sem imagem principal");
+    // Produto é opcional: sem produto, o banner precisa de imagem enviada
+    let product = null;
+    if (productId) {
+      product = await productService.getProductByIdService(productId);
+      if (!product?.mainImage) {
+        return res.status(400).send("Produto sem imagem principal");
+      }
+    } else {
+      delete body.productId;
     }
 
     if (req.files?.image?.[0]) {
       body.image = await uploadBannerFile(req.files.image[0]);
     } else if (!body.image) {
+      if (!product?.mainImage) {
+        return res.status(400).send("Envie uma imagem para o banner");
+      }
       body.image = product.mainImage;
     }
 
@@ -127,8 +132,12 @@ async function createBannerController(req, res) {
       body.imageV3 = await uploadBannerFile(req.files.imageV3[0]);
     }
 
-    body.name = body.name || product.name;
-    body.brand = body.brand || product.brand;
+    body.name = body.name || product?.name;
+    body.brand = body.brand || product?.brand || "";
+
+    if (!body.name) {
+      return res.status(400).send("Informe um nome para o banner");
+    }
 
     const banner = await bannerService.createBannerService(body);
     return res.status(201).send(banner);

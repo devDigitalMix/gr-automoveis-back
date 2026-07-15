@@ -6,7 +6,8 @@ async function getAllBannersService() {
 }
 
 async function createBannerService(data) {
-  if (!data.name || !data.brand || !data.image || !data.productId)
+  // Produto e marca são opcionais — banner pode ser criado só com nome e imagem
+  if (!data.name || !data.image)
     throw new Error("Preencha todos os campos necessários");
 
   const newBanner = await bannerRepositories.createBannerRepository(data);
