@@ -36,6 +36,11 @@ productRouter.patch(
   ]),
   productController.updateProductController,
 );
+productRouter.post(
+  "/gallery/:id",
+  upload.array("gallery", 5),
+  productController.addGalleryImagesController,
+);
 productRouter.patch(
   "/featured/:id",
   productController.toggleFeaturedController,

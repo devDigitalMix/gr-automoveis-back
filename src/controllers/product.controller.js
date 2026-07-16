@@ -263,6 +263,34 @@ async function updateProductController(req, res) {
   }
 }
 
+/**
+ * Recebe uma (ou poucas) imagens da galeria por requisição e adiciona ao
+ * produto com $push atômico — permite ao frontend enviar várias em
+ * paralelo sem risco de uma sobrescrever a galeria da outra.
+ */
+async function addGalleryImagesController(req, res) {
+  try {
+    const { id } = req.params;
+    const files = req.files || [];
+
+    if (!files.length) {
+      return res.status(400).json({ error: "Nenhuma imagem enviada" });
+    }
+
+    const keys = [];
+    for (const file of files) {
+      keys.push(await uploadToS3(file));
+    }
+
+    await productService.addGalleryImagesService(id, keys);
+
+    return res.status(200).json({ added: keys });
+  } catch (error) {
+    console.error(error);
+    return res.status(400).json({ error: error.message });
+  }
+}
+
 async function deleteProductController(req, res) {
   try {
     const { id } = req.params;
@@ -400,6 +428,7 @@ export default {
   toggleFeaturedController,
   createProductController,
   updateProductController,
+  addGalleryImagesController,
   deleteProductController,
   getProductByIdController,
   searchProductController,

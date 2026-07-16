@@ -47,6 +47,12 @@ async function updateProductService(id, data) {
   return productATT;
 }
 
+async function addGalleryImagesService(id, keys) {
+  const product = await productRepositories.findByIdProductRepository(id);
+  if (!product) throw new Error("Produto não encontrado");
+  return productRepositories.pushGalleryRepository(id, keys);
+}
+
 async function deleteProductService(id) {
   const product = await productRepositories.findByIdProductRepository(id);
   if (!product) throw new Error("Produto não encontrado");
@@ -88,6 +94,7 @@ export default {
   getAllProductsService,
   createProductService,
   updateProductService,
+  addGalleryImagesService,
   deleteProductService,
   getProductByIdService,
   getFeaturedProductsService,

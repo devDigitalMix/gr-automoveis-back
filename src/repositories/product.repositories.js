@@ -25,6 +25,16 @@ async function updateProductRepository(id, data) {
   return Product.findByIdAndUpdate(id, { $set: data }, { new: true });
 }
 
+// Adiciona imagens à galeria de forma ATÔMICA ($push) — seguro para
+// requisições paralelas, ao contrário de ler e regravar o array inteiro
+async function pushGalleryRepository(id, keys) {
+  return Product.findByIdAndUpdate(
+    id,
+    { $push: { gallery: { $each: keys } } },
+    { new: true },
+  );
+}
+
 async function deleteProductRepository(id) {
   return Product.findByIdAndDelete(id);
 }
@@ -119,6 +129,7 @@ export default {
   countFeaturedRepository,
   createProductRepository,
   updateProductRepository,
+  pushGalleryRepository,
   deleteProductRepository,
   findByIdProductRepository,
   searchProductRepository,
