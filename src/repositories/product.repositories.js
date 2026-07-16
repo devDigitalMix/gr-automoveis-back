@@ -1,7 +1,20 @@
 import Product from "../models/Product.js";
 
 async function getAllProductsRepository(n) {
-  return Product.find().sort({ _id: -1 }).limit(n);
+  // Exclui os destaques — eles têm seção própria na página principal
+  return Product.find({ featured: { $ne: true } })
+    .sort({ _id: -1 })
+    .limit(n);
+}
+
+async function getFeaturedProductsRepository() {
+  return Product.find({ featured: true }).sort({ _id: -1 }).limit(3);
+}
+
+async function countFeaturedRepository(excludeId) {
+  const filter = { featured: true };
+  if (excludeId) filter._id = { $ne: excludeId };
+  return Product.countDocuments(filter);
 }
 
 async function createProductRepository(data) {
@@ -22,7 +35,8 @@ async function findByIdProductRepository(id) {
 
 async function searchProductRepository(name, order, category, brand, page = 1, limit = 16) {
   const sortMap = {
-    desc: { _id: -1 },
+    // Na ordenação padrão (mais recente), destaques vêm primeiro
+    desc: { featured: -1, _id: -1 },
     asc: { _id: 1 },
     name_asc: { name: 1 },
     name_desc: { name: -1 },
@@ -101,6 +115,8 @@ function diacriticSensitiveRegex(string = "") {
 
 export default {
   getAllProductsRepository,
+  getFeaturedProductsRepository,
+  countFeaturedRepository,
   createProductRepository,
   updateProductRepository,
   deleteProductRepository,

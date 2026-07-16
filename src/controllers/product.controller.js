@@ -98,6 +98,41 @@ async function getAllProductsController(req, res) {
     return res.status(400).send(error.message);
   }
 }
+async function getFeaturedProductsController(req, res) {
+  try {
+    const products = await productService.getFeaturedProductsService();
+    if (products) {
+      for (const product of products) {
+        if (product.mainImage) {
+          const getObjectParams = {
+            Bucket: bucketName,
+            Key: product.mainImage,
+          };
+          const command = new GetObjectCommand(getObjectParams);
+          const url = await getSignedUrl(s3, command, { expiresIn: 3600 });
+          product.mainImage = url;
+        }
+      }
+    }
+    return res.status(200).send(products);
+  } catch (error) {
+    return res.status(400).send(error.message);
+  }
+}
+
+async function toggleFeaturedController(req, res) {
+  try {
+    const { id } = req.params;
+    const featured =
+      req.body.featured === true || req.body.featured === "true";
+
+    const product = await productService.toggleFeaturedService(id, featured);
+    return res.status(200).json(product);
+  } catch (error) {
+    return res.status(400).json({ error: error.message });
+  }
+}
+
 async function createProductController(req, res) {
   try {
     const body = req.body;
@@ -361,6 +396,8 @@ async function getBrandsController(req, res) {
 
 export default {
   getAllProductsController,
+  getFeaturedProductsController,
+  toggleFeaturedController,
   createProductController,
   updateProductController,
   deleteProductController,

@@ -20,6 +20,11 @@ const ProductSchema = new mongoose.Schema({
   mainImage: {
     type: String,
   },
+  // Carro em destaque na página principal (máximo de 3 ao mesmo tempo)
+  featured: {
+    type: Boolean,
+    default: false,
+  },
   desc: {
     type: String,
   },

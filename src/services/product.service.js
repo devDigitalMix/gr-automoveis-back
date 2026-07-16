@@ -54,6 +54,26 @@ async function deleteProductService(id) {
   return;
 }
 
+async function getFeaturedProductsService() {
+  return productRepositories.getFeaturedProductsRepository();
+}
+
+async function toggleFeaturedService(id, featured) {
+  const product = await productRepositories.findByIdProductRepository(id);
+  if (!product) throw new Error("Produto não encontrado");
+
+  if (featured) {
+    // Conta os destaques atuais, ignorando o próprio produto
+    const count = await productRepositories.countFeaturedRepository(id);
+    if (count >= 3)
+      throw new Error(
+        "Já existem 3 carros em destaque. Remova um destaque antes de adicionar outro.",
+      );
+  }
+
+  return productRepositories.updateProductRepository(id, { featured });
+}
+
 async function searchProductService(name, order, category, brand, page = 1, limit = 16) {
   if (!name && !order) throw new Error("Submit the product's name or order");
   return productRepositories.searchProductRepository(name, order, category, brand, page, limit);
@@ -70,6 +90,8 @@ export default {
   updateProductService,
   deleteProductService,
   getProductByIdService,
+  getFeaturedProductsService,
+  toggleFeaturedService,
   searchProductService,
   getBrandsService,
 };

@@ -15,6 +15,7 @@ export const upload = multer({
 });
 
 productRouter.get("/get/:n", productController.getAllProductsController);
+productRouter.get("/featured", productController.getFeaturedProductsController);
 productRouter.get("/brands", productController.getBrandsController);
 productRouter.get("/search", productController.searchProductController);
 productRouter.get("/id/:id", productController.getProductByIdController);
@@ -34,6 +35,10 @@ productRouter.patch(
     { name: "gallery", maxCount: 20 },
   ]),
   productController.updateProductController,
+);
+productRouter.patch(
+  "/featured/:id",
+  productController.toggleFeaturedController,
 );
 productRouter.delete("/delete/:id", productController.deleteProductController);
 
