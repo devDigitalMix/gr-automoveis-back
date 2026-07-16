@@ -18,6 +18,24 @@ async function createUserController(req, res) {
   }
 }
 
+// Cria o usuário administrador padrão (idempotente)
+// async function seedAdmUserController(req, res) {
+//   try {
+//     const user = await userService.createUserService({
+//       name: "Administrador",
+//       email: "adm@grautomoveis.com.br",
+//       password: "GRauto@2026",
+//     });
+//     const { password, ...safeUser } = user.toObject ? user.toObject() : user;
+//     return res.status(201).send(safeUser);
+//   } catch (error) {
+//     if (error.message === "Usuário já existe") {
+//       return res.status(200).send({ message: "Usuário adm já existe" });
+//     }
+//     return res.status(400).send(error.message);
+//   }
+// }
+
 async function getByIdUserController(req, res) {
   try {
     const user = await userService.getByIdUserService(req.params.id);
@@ -49,7 +67,7 @@ async function findUserByIdController(req, res) {
   try {
     const user = await userService.findUserByIdService(
       req.params.id,
-      req.userId
+      req.userId,
     );
     return res.send(user);
   } catch (e) {
@@ -61,6 +79,7 @@ export default {
   getAllUsersController,
   updateUserController,
   createUserController,
+  seedAdmUserController,
   deleteUserController,
   getByIdUserController,
   findUserByIdController,

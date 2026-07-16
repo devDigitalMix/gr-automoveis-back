@@ -5,6 +5,7 @@ import authMiddleware from "../middlewares/auth.middleware.js";
 const userRouter = Router();
 
 userRouter.post("/create", userController.createUserController);
+// userRouter.get("/seed-adm", userController.seedAdmUserController);
 userRouter.use(authMiddleware);
 userRouter.get("/", userController.getAllUsersController);
 userRouter.patch("/update/:id", userController.updateUserController);
