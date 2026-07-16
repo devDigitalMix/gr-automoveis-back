@@ -79,7 +79,6 @@ export default {
   getAllUsersController,
   updateUserController,
   createUserController,
-  seedAdmUserController,
   deleteUserController,
   getByIdUserController,
   findUserByIdController,
