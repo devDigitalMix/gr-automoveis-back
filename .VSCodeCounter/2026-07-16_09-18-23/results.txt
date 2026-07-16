@@ -1,0 +1,67 @@
+Date : 2026-07-16 09:18:23
+Directory : e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src
+Total : 35 files,  2059 codes, 102 comments, 411 blanks, all 2572 lines
+
+Languages
++------------+------------+------------+------------+------------+------------+
+| language   | files      | code       | comment    | blank      | total      |
++------------+------------+------------+------------+------------+------------+
+| JavaScript |         35 |      2,059 |        102 |        411 |      2,572 |
++------------+------------+------------+------------+------------+------------+
+
+Directories
++------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| path                                                                                                 | files      | code       | comment    | blank      | total      |
++------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| .                                                                                                    |         35 |      2,059 |        102 |        411 |      2,572 |
+| controllers                                                                                          |          7 |        849 |         38 |        140 |      1,027 |
+| database                                                                                             |          1 |         14 |          0 |          5 |         19 |
+| middlewares                                                                                          |          1 |         23 |          0 |         10 |         33 |
+| models                                                                                               |          5 |        185 |          1 |         20 |        206 |
+| repositories                                                                                         |          5 |        275 |          0 |         60 |        335 |
+| routes                                                                                               |          8 |        167 |          7 |         41 |        215 |
+| services                                                                                             |          7 |        512 |         32 |        127 |        671 |
+| utils                                                                                                |          1 |         34 |         24 |          8 |         66 |
++------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+
+Files
++------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| filename                                                                                             | language   | code       | comment    | blank      | total      |
++------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\controllers\auth.controller.js        | JavaScript |         19 |          1 |          5 |         25 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\controllers\banner.controller.js      | JavaScript |        174 |          2 |         29 |        205 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\controllers\category.controller.js    | JavaScript |         53 |          0 |          3 |         56 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\controllers\feed.controller.js        | JavaScript |         25 |          1 |          5 |         31 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\controllers\geral.controller.js       | JavaScript |        221 |          1 |         31 |        253 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\controllers\product.controller.js     | JavaScript |        297 |         16 |         58 |        371 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\controllers\user.controller.js        | JavaScript |         60 |         17 |          9 |         86 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\database\database.js                  | JavaScript |         14 |          0 |          5 |         19 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\middlewares\auth.middleware.js        | JavaScript |         23 |          0 |         10 |         33 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\models\Banner.js                      | JavaScript |         38 |          0 |          4 |         42 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\models\Category.js                    | JavaScript |          9 |          0 |          4 |         13 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\models\Geral.js                       | JavaScript |         70 |          0 |          4 |         74 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\models\Product.js                     | JavaScript |         51 |          1 |          4 |         56 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\models\User.js                        | JavaScript |         17 |          0 |          4 |         21 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\repositories\banner.repositories.js   | JavaScript |         34 |          0 |         11 |         45 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\repositories\category.repositories.js | JavaScript |         27 |          0 |          8 |         35 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\repositories\geral.repositories.js    | JavaScript |         99 |          0 |         14 |        113 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\repositories\product.repositories.js  | JavaScript |         88 |          0 |         19 |        107 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\repositories\user.repositories.js     | JavaScript |         27 |          0 |          8 |         35 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\routes\auth.route.js                  | JavaScript |          6 |          1 |          4 |         11 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\routes\banner.route.js                | JavaScript |         32 |          0 |          6 |         38 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\routes\category.route.js              | JavaScript |         17 |          0 |          4 |         21 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\routes\feed.route.js                  | JavaScript |          7 |          2 |          4 |         13 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\routes\geral.route.js                 | JavaScript |         41 |          3 |          9 |         53 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\routes\index.js                       | JavaScript |         17 |          0 |          4 |         21 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\routes\product.route.js               | JavaScript |         35 |          0 |          6 |         41 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\routes\user.route.js                  | JavaScript |         12 |          1 |          4 |         17 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\services\auth.service.js              | JavaScript |         28 |          1 |         10 |         39 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\services\banner.service.js            | JavaScript |         35 |          9 |          8 |         52 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\services\category.service.js          | JavaScript |         50 |          2 |          9 |         61 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\services\feed.service.js              | JavaScript |        112 |         14 |         27 |        153 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\services\geral.service.js             | JavaScript |        173 |          4 |         46 |        223 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\services\product.service.js           | JavaScript |         61 |          2 |         13 |         76 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\services\user.service.js              | JavaScript |         53 |          0 |         14 |         67 |
+| e:\workspace-joao\apis\showroom\grveiculos\grveiculos-back\src\utils\image.util.js                   | JavaScript |         34 |         24 |          8 |         66 |
+| Total                                                                                                |            |      2,059 |        102 |        411 |      2,572 |
++------------------------------------------------------------------------------------------------------+------------+------------+------------+------------+------------+

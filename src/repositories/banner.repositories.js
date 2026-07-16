@@ -35,10 +35,20 @@ async function findByIdBannerRepository(id) {
   return Banner.findById(id);
 }
 
+// Verifica se OUTRO banner (diferente de excludeId) usa a mesma key de
+// imagem do S3, para não apagar uma imagem compartilhada.
+async function existsOtherBannerUsingImageRepository(key, excludeId) {
+  return Banner.exists({
+    _id: { $ne: excludeId },
+    $or: [{ image: key }, { imageV2: key }, { imageV3: key }],
+  });
+}
+
 export default {
   getAllBannersRepository,
   createBannerRepository,
   updateBannerRepository,
   deleteBannerRepository,
   findByIdBannerRepository,
+  existsOtherBannerUsingImageRepository,
 };

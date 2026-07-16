@@ -1,5 +1,7 @@
 import bannerService from "../services/banner.service.js";
 import productService from "../services/product.service.js";
+import productRepositories from "../repositories/product.repositories.js";
+import bannerRepositories from "../repositories/banner.repositories.js";
 import {
   S3Client,
   PutObjectCommand,
@@ -58,6 +60,40 @@ async function uploadBannerFile(file) {
 
   await s3.send(new PutObjectCommand(params));
   return imageName;
+}
+
+/**
+ * Apaga a imagem de um banner do S3, com proteções:
+ * - ignora URLs externas (http/https) — não são objetos do bucket;
+ * - NÃO apaga se a key pertence a algum produto (banners criados a partir
+ *   de um produto reutilizam a mainImage dele);
+ * - NÃO apaga se outro banner usa a mesma key.
+ * Falha no S3 não interrompe a operação principal (só loga).
+ */
+async function deleteBannerImageFromS3(key, bannerId) {
+  if (!key || isHttpUrl(key)) return;
+
+  try {
+    const usedByProduct =
+      await productRepositories.existsByImageKeyRepository(key);
+    if (usedByProduct) return;
+
+    const usedByOtherBanner =
+      await bannerRepositories.existsOtherBannerUsingImageRepository(
+        key,
+        bannerId,
+      );
+    if (usedByOtherBanner) return;
+
+    await s3.send(
+      new DeleteObjectCommand({
+        Bucket: bucketName,
+        Key: key,
+      }),
+    );
+  } catch (error) {
+    console.error("[S3] Falha ao deletar imagem do banner:", error.message);
+  }
 }
 
 async function hydrateBannerImages(banner) {
@@ -155,6 +191,11 @@ async function updateBannerController(req, res) {
       body.hasText = body.hasText === "true" || body.hasText === true;
     }
 
+    // Busca o estado atual para limpar do S3 as imagens substituídas/removidas
+    const bannerBefore = await bannerService.getBannerByIdService(
+      req.params.id,
+    );
+
     if (req.files?.image?.[0]) {
       body.image = await uploadBannerFile(req.files.image[0]);
     }
@@ -171,6 +212,26 @@ async function updateBannerController(req, res) {
       req.params.id,
       body,
     );
+
+    // Apaga do S3 as imagens antigas que foram substituídas ou removidas
+    if (req.files?.image?.[0] && bannerBefore.image !== body.image) {
+      await deleteBannerImageFromS3(bannerBefore.image, req.params.id);
+    }
+    if (
+      (req.files?.imageV2?.[0] || body.removeImageV2 === "true") &&
+      bannerBefore.imageV2 &&
+      bannerBefore.imageV2 !== body.imageV2
+    ) {
+      await deleteBannerImageFromS3(bannerBefore.imageV2, req.params.id);
+    }
+    if (
+      (req.files?.imageV3?.[0] || body.removeImageV3 === "true") &&
+      bannerBefore.imageV3 &&
+      bannerBefore.imageV3 !== body.imageV3
+    ) {
+      await deleteBannerImageFromS3(bannerBefore.imageV3, req.params.id);
+    }
+
     return res.status(200).send(banner);
   } catch (error) {
     return res.status(400).send(error.message);
@@ -179,8 +240,21 @@ async function updateBannerController(req, res) {
 
 async function deleteBannerController(req, res) {
   try {
-    await bannerService.deleteBannerService(req.params.id);
-    return res.status(200).send({ message: "Banner deletado com sucesso" });
+    const { id } = req.params;
+
+    // Busca antes de deletar para saber quais imagens limpar do S3
+    const banner = await bannerService.getBannerByIdService(id);
+
+    await bannerService.deleteBannerService(id);
+
+    // Limpa as imagens do S3 (após remover o registro do banco)
+    for (const key of [banner.image, banner.imageV2, banner.imageV3]) {
+      await deleteBannerImageFromS3(key, id);
+    }
+
+    return res
+      .status(200)
+      .send({ message: "Banner e imagens deletados com sucesso" });
   } catch (error) {
     return res.status(400).send(error.message);
   }

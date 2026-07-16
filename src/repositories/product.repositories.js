@@ -74,6 +74,13 @@ async function removeVariationFromProductsRepository(name) {
   );
 }
 
+// Verifica se alguma key de imagem do S3 está em uso por algum produto
+// (mainImage ou galeria). Usado antes de deletar imagens de banners que
+// podem ter sido criadas a partir da imagem de um produto.
+async function existsByImageKeyRepository(key) {
+  return Product.exists({ $or: [{ mainImage: key }, { gallery: key }] });
+}
+
 async function getBrandsRepository() {
   return Product.distinct("brand", { brand: { $ne: null, $ne: "" } });
 }
@@ -100,6 +107,7 @@ export default {
   findByIdProductRepository,
   searchProductRepository,
   getBrandsRepository,
+  existsByImageKeyRepository,
   updateBrandInProductsRepository,
   updateVariationNameInProductsRepository,
   removeVariationFromProductsRepository,
