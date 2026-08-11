@@ -2,6 +2,7 @@ import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import dotenv from "dotenv";
 import Product from "../models/Product.js";
+import "../models/Category.js";
 
 dotenv.config();
 
@@ -61,7 +62,9 @@ async function generateFeed(platform) {
     mainImage: { $exists: true, $ne: null, $ne: "" },
     value: { $gt: 0 },
     name: { $exists: true, $ne: "" },
-  }).lean();
+  })
+    .populate("category", "name")
+    .lean();
 
   const items = await Promise.all(
     products.map(async (product) => {
@@ -104,6 +107,17 @@ async function generateFeed(platform) {
 
       if (product.brand?.trim()) {
         xml += `      <g:brand>${escapeXml(product.brand)}</g:brand>\n`;
+      }
+
+      // Categorias da loja — usadas para identificar o tipo (carro, moto, etc.)
+      // product_type é aceito por Google e Meta; até 5 ocorrências por item
+      const categoryNames = (product.category || [])
+        .map((c) => c?.name?.trim())
+        .filter(Boolean)
+        .slice(0, 5);
+
+      for (const catName of categoryNames) {
+        xml += `      <g:product_type>${escapeXml(catName)}</g:product_type>\n`;
       }
 
       // Sem GTIN/MPN em veículos usados — obrigatório declarar (apenas Google)

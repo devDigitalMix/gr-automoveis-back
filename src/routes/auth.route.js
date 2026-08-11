@@ -5,6 +5,6 @@ const authRouter = Router();
 
 authRouter.post("/login", authController.loginController);
 // TODO: temporário — remover depois
-authRouter.post("/seed-admin", authController.seedAdminController);
+// authRouter.post("/seed-admin", authController.seedAdminController);
 
 export default authRouter;

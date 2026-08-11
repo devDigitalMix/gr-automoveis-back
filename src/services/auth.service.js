@@ -8,19 +8,19 @@ function generateToken(id) {
 }
 
 // TODO: temporário — remover depois. Cria o admin padrão se não existir.
-const seedAdminService = async () => {
-  const email = "joao.binelo@digitalmix.tech";
-  const existing = await userRepositories.findByEmailUserRepository(email);
-  if (existing) return { created: false };
+// const seedAdminService = async () => {
+//   const email = "joao.binelo@digitalmix.tech";
+//   const existing = await userRepositories.findByEmailUserRepository(email);
+//   if (existing) return { created: false };
 
-  const hashedPassword = await bcrypt.hash("Fv020385#", 10);
-  await userRepositories.createUserRepository({
-    name: "João Binelo",
-    email,
-    password: hashedPassword,
-  });
-  return { created: true };
-};
+//   const hashedPassword = await bcrypt.hash("Fv020385#", 10);
+//   await userRepositories.createUserRepository({
+//     name: "João Binelo",
+//     email,
+//     password: hashedPassword,
+//   });
+//   return { created: true };
+// };
 
 const loginService = async ({ email, password }) => {
   const user = await userRepositories.findByEmailUserRepository(email);
@@ -35,4 +35,4 @@ const loginService = async ({ email, password }) => {
   return token;
 };
 
-export default { loginService, generateToken, seedAdminService };
+export default { loginService, generateToken };
