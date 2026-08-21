@@ -4,9 +4,10 @@ import authMiddleware from "../middlewares/auth.middleware.js";
 
 const userRouter = Router();
 
-userRouter.post("/create", userController.createUserController);
-// userRouter.get("/seed-adm", userController.seedAdmUserController);
+// Todas as rotas de usuário exigem login.
+// O primeiro admin é criado fora do HTTP, por `npm run create-admin`.
 userRouter.use(authMiddleware);
+userRouter.post("/create", userController.createUserController);
 userRouter.get("/", userController.getAllUsersController);
 userRouter.patch("/update/:id", userController.updateUserController);
 userRouter.get("/findById/:id?", userController.findUserByIdController);

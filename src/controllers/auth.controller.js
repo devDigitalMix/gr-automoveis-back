@@ -11,14 +11,4 @@ const loginController = async (req, res) => {
   }
 };
 
-// TODO: temporário — remover depois
-// const seedAdminController = async (req, res) => {
-//   try {
-//     const result = await authService.seedAdminService();
-//     return res.send(result);
-//   } catch (e) {
-//     return res.status(500).send(e.message);
-//   }
-// };
-
 export default { loginController };

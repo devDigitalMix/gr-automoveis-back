@@ -6,10 +6,11 @@ import router from "./src/routes/index.js";
 
 const app = express();
 
+// TODO: trocar SEUDOMINIO / westjoinville-front pelos domínios reais do cliente
 const allowedOrigins = [
-  "https://www.grautomoveis.com.br",
-  "https://grautomoveis.com.br",
-  "https://gr-automoveis.vercel.app",
+  "https://www.SEUDOMINIO.com.br",
+  "https://SEUDOMINIO.com.br",
+  "https://westjoinville-front.vercel.app",
   "http://localhost:5173",
   "http://localhost:3000",
 ];

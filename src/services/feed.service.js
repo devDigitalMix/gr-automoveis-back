@@ -102,14 +102,14 @@ async function generateFeed(platform) {
       xml += `      <g:availability>in stock</g:availability>\n`;
       xml += `      <g:price>${formatPrice(product.value)}</g:price>\n`;
 
-      // Veículos usados em showroom — condição "used"
+      // Motos usadas em showroom — condição "used"
       xml += `      <g:condition>used</g:condition>\n`;
 
       if (product.brand?.trim()) {
         xml += `      <g:brand>${escapeXml(product.brand)}</g:brand>\n`;
       }
 
-      // Categorias da loja — usadas para identificar o tipo (carro, moto, etc.)
+      // Categorias da loja — usadas para identificar o tipo/segmento da moto
       // product_type é aceito por Google e Meta; até 5 ocorrências por item
       const categoryNames = (product.category || [])
         .map((c) => c?.name?.trim())
@@ -120,7 +120,7 @@ async function generateFeed(platform) {
         xml += `      <g:product_type>${escapeXml(catName)}</g:product_type>\n`;
       }
 
-      // Sem GTIN/MPN em veículos usados — obrigatório declarar (apenas Google)
+      // Sem GTIN/MPN em motos usadas — obrigatório declarar (apenas Google)
       if (config.identifierExists) {
         xml += `      <g:identifier_exists>no</g:identifier_exists>\n`;
       }
@@ -150,7 +150,7 @@ async function generateFeed(platform) {
   <channel>
     <title>${escapeXml(storeName)}</title>
     <link>${escapeXml(storeUrl)}</link>
-    <description>${escapeXml(storeName)} - Catalogo de veiculos</description>
+    <description>${escapeXml(storeName)} - Catalogo de motos</description>
     <lastBuildDate>${now}</lastBuildDate>
 ${validItems.join("\n")}
   </channel>
